@@ -1,23 +1,10 @@
 This wiki page is intended to document the Release Process of the SmallRye Projects.
 
-## Present
+## Github Actions
 
-Currently, most SmallRye projects use [Semaphore CI](https://semaphoreci.com) for Builds and Releases. The process is straightforward. Any successful build can be promoted and released via the Semaphore CI UI via the _Deploy Manually_ action. This action will trigger a set of commands that ultimately will execute the Maven Release Plugin to perform the release and publish to Maven Central.
+[Github Actions](https://github.com/features/actions) Github Actions are a Github feature, so they integrate directly with the Github Repo and provide a way to execute Workflows on Github Events.
 
-### Limitations
-
-While the process in Semaphore CI works, there are some limitations that we are looking to remove:
-
-* Being able to run the build with multiple JVM versions
-* Hard to extend and place additional checks
-* User permissions managed in the tool
-* No clean state after release failure
-
-## Future
-
-[Github Actions](https://github.com/features/actions) is under investigation and may possibly reduce the limitations and open up the possibilities for extensions. Github Actions are a Gthub feature, so they integrate directly with the Github Repo and provide a way to execute Workflows on Github Events.
-
-### Proposal
+### Release Process
 
 Ideally the Release Process should follow these steps:
 
