@@ -56,7 +56,6 @@ This requires some configuration and setup, but once done, it should be straight
 **maven-settings.xml sample file**
 
 ```xml
-name: SmallRye Config
 <settings>
   <servers>
     <server>
