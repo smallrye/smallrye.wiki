@@ -49,9 +49,39 @@ This requires some configuration and setup, but once done, it should be straight
   * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/build.yml
   * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/pre-release.yml
   * https://github.com/smallrye/smallrye-config/blob/master/.github/workflows/release.yml
-* Add encrypted versions of `maven-settings.xml` and `smallrye-sign.asc. These are used to push to Maven Central and sign the generated JAR's.
+* Add encrypted versions of `maven-settings.xml` and `smallrye-sign.asc`. These are used to push to Maven Central and sign the generated JAR's.
   * https://github.com/smallrye/smallrye-config/blob/master/.github/release/maven-settings.xml.gpg
   * https://github.com/smallrye/smallrye-config/blob/master/.github/release/smallrye-sign.asc.gpg
+
+**maven-settings.xml sample file**
+
+```xml
+name: SmallRye Config
+<settings>
+  <servers>
+    <server>
+      <id>oss.sonatype</id>
+      <username>CHANGE_ME</username>
+      <password>CHANGE_ME</password>
+    </server>
+  </servers>
+  <profiles>
+    <profile>
+      <id>ossrh</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <gpg.executable>gpg</gpg.executable>
+        <gpg.passphrase>CHANGE_ME</gpg.passphrase>
+        <gpg.keyname>CHANGE_ME</gpg.keyname>
+      </properties>
+    </profile>
+  </profiles>
+</settings>
+```
+
+
 * Add the secret to decrypt the files in the repo. Use the name `SECRET_PASSPHRASE`
 * The project Parent POM may require changes to the Maven Release Plugin. Ideally, you want to set the following configuration:
   * autoVersionSubmodules = true
