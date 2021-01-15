@@ -36,13 +36,9 @@ the `docs` directory in the root of the `master` branch, which is the one where 
 This build and copy is performed by a CI job - see below.
 
 == Updating the live website
-After changes are pushed to the branch containing the documentation that should be included, the website needs to be
-rebuilt. For building the website, we use a
-https://semaphoreci.com/smallrye/smallrye-github-io/servers/github-pages[Semaphore job]. This job is executed
-each time when there is a change pushed to the
-http://github.com/smallrye/smallrye.github.io[smallrye.github.io repository]. If you only pushed changes to
-a branch of a SmallRye project, but didn't update anything in the `smallrye.github.io` repository, then to
-get the documentation site rebuilt, you need to execute the semaphore job manually.
+Changes to the main http://github.com/smallrye/smallrye.github.io[documentation repository] need to go to the `develop` branch.
+There is a GH Action in place (see https://github.com/smallrye/smallrye.github.io/blob/develop/.github/workflows/build.yml[yaml definition]) that triggers a build of the site and pushes it to the `master` branch (which holds the live site) each time after a PR is merged to `develop`.
+Right after a PR is sent to the `develop` branch, an action also builds an archive containing the site, so it's possible to review it before merging.
 
 == The SmallRye Antora UI bundle
 
