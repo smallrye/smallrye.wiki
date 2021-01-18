@@ -40,6 +40,8 @@ Changes to the main http://github.com/smallrye/smallrye.github.io[documentation 
 There is a GH Action in place (see https://github.com/smallrye/smallrye.github.io/blob/develop/.github/workflows/build.yml[yaml definition]) that triggers a build of the site and pushes it to the `master` branch (which holds the live site) each time after a PR is merged to `develop`.
 Right after a PR is sent to the `develop` branch, an action also builds an archive containing the site, so it's possible to review it before merging.
 
+If you just change something in the project repositories, nothing in the `smallrye.github.io` repository and need to get your changes deployed on the live site, use the https://github.com/smallrye/smallrye.github.io/actions?query=workflow%3A%22SmallRye+Website+-+On+Demand%22[On Demand job] to trigger a website redeployment manually.
+
 == The SmallRye Antora UI bundle
 
 The UI bundle that defines the look and feel of the generated website resides in its own
