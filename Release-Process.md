@@ -84,7 +84,7 @@ The release is split into two steps: prepare and perform. They are triggered onc
 * Then it will TAR all the contents, [generate an artifact attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds) and upload as a build artifact (using `actions/upload`)
 * Lastly it will trigger the `deploy-artifacts.yml` workflow in the [smallrye-release repository](https://github.com/smallrye/smallrye-release/) which will fetch this artifact, verify if the attestation is valid, check if the artifacts' group ID matches the repository that requested the release, sign the artifacts, and deploy to Nexus Sonatype.
 
-**Resources**
+## Resources
 * https://github.com/smallrye/smallrye-config/blob/main/.github/workflows/pre-release.yml
 * https://github.com/smallrye/smallrye-config/blob/main/.github/workflows/release.yml
 * https://github.com/radcortez/project-metadata-action
