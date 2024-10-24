@@ -94,6 +94,29 @@ The release is split into two steps: prepare and perform. These are triggered on
 * Then it will TAR all the contents, [generate an artifact attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds) and upload as a build artifact (using `actions/upload`)
 * Finally, it will trigger the `deploy-artifacts.yml` workflow in the [smallrye-release repository](https://github.com/smallrye/smallrye-release/), which will fetch this artifact, verify if the attestation is valid, check if the artifacts group ID matches the repository that requested the release, sign the artifacts, and deploy to Nexus Sonatype.
 
+## FAQ
+
+### I keep getting errors in some modules saying that `-sources` and `-javadoc` are missing, what do I do?
+
+There are two solutions:
+1) If your module shouldn't be in central (eg. `docs`), exclude it from your pom.xml using a Maven profile as the example below:
+```xml
+    <profile>
+        <id>docs</id>
+        <activation>
+            <property>
+                <name>performRelease</name>
+                <value>!true</value>
+            </property>
+        </activation>
+        <modules>
+            <module>docs</module>
+        </modules>
+    </profile>
+```
+
+2) If your JAR contains only resources or it is meant to empty, the workaround is to add a dummy class so the missing `-sources` and `-javadoc` are generated   
+
 ## Resources
 * https://github.com/smallrye/smallrye-config/blob/main/.github/workflows/pre-release.yml
 * https://github.com/smallrye/smallrye-config/blob/main/.github/workflows/release.yml
